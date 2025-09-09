@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timeline Coverflow - Artists Timeline</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="timeline-container">
+        <div class="slider-container">
+            <div class="swiper timeline-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide" data-year="1988">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1757060584191-51193524be5d?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Birds in Flight" />
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide" data-year="1989">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center" alt="Mountain Valley" />
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 - Featured Slide (Robert Whitman) -->
+                    <div class="swiper-slide" data-year="1990">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1755371034010-51c25321312d?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Performance Art" />
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide" data-year="1991">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?w=400&h=300&fit=crop&crop=center" alt="Leopard Walking" />
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide" data-year="1992">
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop&crop=center" alt="Forest Path" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-wrapper">
+                <div class="timeline-line">
+                    <div class="timeline-progress" id="timeline-progress"></div>
+                    <div class="timeline-indicator" id="timeline-indicator"></div>
+                </div>
+                <div class="timeline-years">
+                    <span class="year-mark" data-year="1988">1988</span>
+                    <span class="year-mark" data-year="1989">1989</span>
+                    <span class="year-mark" data-year="1990">1990</span>
+                    <span class="year-mark" data-year="1991">1991</span>
+                    <span class="year-mark" data-year="1992">1992</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-item active" data-slide="0">
+                <p class="year">Resident Artist 1988</p>
+                <h2>MARIA GONZALEZ <span class="arrow">→</span></h2>
+                <div class="description">
+                    <p class="description-text">
+                        As an Artist-in-Residence from January to April 1988, Maria
+                        Gonzalez has created innovative installations exploring the
+                        intersection of technology and human emotion. To produce and present the work, which involves...
+                    </p>
+                    <span class="read-more">Read More.</span>
+                </div>
+            </div>
+
+            <div class="content-item" data-slide="1">
+                <p class="year">Resident Artist 1989</p>
+                <h2>CARLOS RIVERA <span class="arrow">→</span></h2>
+                <div class="description">
+                    <p class="description-text">
+                        As an Artist-in-Residence from May to August 1989, Carlos
+                        Rivera developed a groundbreaking series of digital performances
+                        that challenged traditional narrative structures. To produce and present the work, which involves...
+                    </p>
+                    <span class="read-more">Read More.</span>
+                </div>
+            </div>
+
+            <div class="content-item" data-slide="2">
+                <p class="year">Resident Artist 1990</p>
+                <h2>ROBERT WHITMAN <span class="arrow">→</span></h2>
+                <div class="description">
+                    <p class="description-text">
+                        As an Artist-in-Residence from January to April 1990, Robert
+                        Whitman has created a new multimedia performance work, Black Dirt.
+                        To produce and present the work, which involves...
+                    </p>
+                    <span class="read-more">Read More.</span>
+                </div>
+            </div>
+
+            <div class="content-item" data-slide="3">
+                <p class="year">Resident Artist 1991</p>
+                <h2>ANNA THOMPSON <span class="arrow">→</span></h2>
+                <div class="description">
+                    <p class="description-text">
+                        As an Artist-in-Residence from September to December 1991, Anna
+                        Thompson explored the boundaries between physical and virtual spaces
+                        through immersive installations. To produce and present the work, which involves...
+                    </p>
+                    <span class="read-more">Read More.</span>
+                </div>
+            </div>
+
+            <div class="content-item" data-slide="4">
+                <p class="year">Resident Artist 1992</p>
+                <h2>DAVID CHEN <span class="arrow">→</span></h2>
+                <div class="description">
+                    <p class="description-text">
+                        As an Artist-in-Residence from March to June 1992, David
+                        Chen created interactive sound sculptures that respond to audience
+                        movement and environmental changes. To produce and present the work, which involves...
+                    </p>
+                    <span class="read-more">Read More.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons (single instance) -->
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" aria-label="Anterior">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15,18 9,12 15,6"></polyline>
+                </svg>
+            </button>
+            <button class="nav-btn next-btn" aria-label="Siguiente">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

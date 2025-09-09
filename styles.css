@@ -1,0 +1,578 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.timeline-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Slider Container with Navigation */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    margin: 0 auto 2rem auto; /* Center the container */
+}
+
+/* Swiper Styles */
+.timeline-swiper {
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.timeline-swiper .swiper-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 280px !important;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    opacity: 0.6;
+    cursor: grab;
+    transform: perspective(800px) rotateY(25deg) scale(0.95);
+}
+
+.swiper-slide:active {
+    cursor: grabbing;
+}
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide:hover .slide-image img {
+    transform: scale(1.05);
+}
+
+/* Active slide styling - only center slide appears front-facing */
+.swiper-slide-active {
+    opacity: 1 !important;
+    z-index: 10;
+    transform: perspective(800px) rotateY(0deg) scale(1.05) !important;
+}
+
+/* Subtle opposite tilt for the immediate next/prev to reinforce depth */
+.swiper-slide-prev { transform: perspective(800px) rotateY(25deg) scale(0.95) !important; }
+.swiper-slide-next { transform: perspective(800px) rotateY(-25deg) scale(0.95) !important; }
+
+/* Navigation Buttons */
+.navigation-buttons {
+    display: flex !important;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    visibility: visible;
+    opacity: 1;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.nav-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Timeline Styles */
+.timeline-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin-top: 1rem;
+    padding: 0 2rem;
+}
+
+.timeline-line {
+    position: relative;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+    margin-bottom: 1rem;
+}
+
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 1px;
+    transition: width 0.6s ease;
+    width: 0%;
+}
+
+.timeline-indicator {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.6s ease;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    z-index: 10;
+}
+
+.timeline-years {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.year-mark {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.year-mark::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.year-mark.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Content Area */
+.content-area {
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    min-height: 200px;
+    overflow: hidden; /* Prevent any overflow content */
+}
+
+.content-item {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.content-item.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 10;
+}
+
+/* Simple text transitions without reel effect */
+.content-item .year,
+.content-item h2,
+.content-item .description {
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+.year {
+    font-size: 14px;
+    color: #cccccc;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.content-item h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.arrow {
+    color: #ffffff;
+    font-size: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.content-item h2:hover .arrow {
+    transform: translateX(10px);
+}
+
+.description {
+    margin-bottom: 1rem;
+    min-height: 5.5em; /* Reserve space for text + read more */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.description-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.read-more {
+    color: #ffffff;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    margin-top: auto; /* Push to bottom */
+    display: block;
+    align-self: center;
+}
+
+.read-more:hover {
+    color: #cccccc;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .slider-container {
+        max-width: 90%;
+    }
+    
+    .timeline-swiper {
+        max-width: 700px;
+        height: 300px;
+    }
+    
+    .swiper-slide {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .navigation-buttons {
+        gap: 2rem;
+    }
+    
+    .content-item h2 {
+        font-size: 2rem;
+    }
+    
+    .timeline-container {
+        padding: 1rem;
+    }
+    
+    .timeline-wrapper {
+        max-width: 600px;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-swiper {
+        max-width: 500px;
+        height: 250px;
+    }
+    
+    .swiper-slide {
+        width: 150px !important;
+        height: 150px;
+    }
+    
+    /* Show only active and adjacent slides on tablet */
+    .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) {
+        opacity: 0.2 !important;
+    }
+    
+    .navigation-buttons {
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+    
+    .nav-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .content-item h2 {
+        font-size: 1.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .arrow {
+        font-size: 1.5rem;
+    }
+    
+    .description {
+        font-size: 14px;
+    }
+    
+    .content-area {
+        max-width: 90%;
+    }
+    
+    .timeline-wrapper {
+        max-width: 400px;
+        padding: 0 0.5rem;
+    }
+    
+    .year-mark {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-container {
+        padding: 0.5rem;
+    }
+    
+    .timeline-swiper {
+        width: 100% !important;
+        max-width: 300px;
+        height: 250px;
+        padding: 0;
+        margin: 0 auto;
+        overflow: visible;
+    }
+    
+    .timeline-swiper .swiper-wrapper {
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .swiper-slide {
+        width: 200px !important;
+        height: 200px !important;
+        margin: 0 auto;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateX(0) !important;
+        flex-shrink: 0;
+    }
+    
+    /* For mobile slide effect - show only active */
+    .swiper-slide:not(.swiper-slide-active) {
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+    
+    .swiper-slide-active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateX(0) !important;
+    }
+    
+    /* Ensure slide content is visible */
+    .slide-image {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .slide-image img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+    }
+    
+    .content-item h2 {
+        font-size: 1.2rem;
+    }
+    
+    .year {
+        font-size: 12px;
+    }
+    
+    .description {
+        font-size: 13px;
+    }
+    
+    .description-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.4;
+        max-height: 2.8em; /* 2 lines * 1.4 line-height */
+    }
+    
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+    }
+    
+    .nav-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .timeline-wrapper {
+        max-width: 300px;
+    }
+    
+    .year-mark {
+        font-size: 9px;
+    }
+    
+    .timeline-indicator {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+/* Swiper Coverflow Effect Customization */
+.swiper-slide-shadow-left,
+.swiper-slide-shadow-right {
+    background-image: none;
+}
+
+.swiper-slide {
+    background: transparent;
+}
+
+/* Swiper 3D container */
+.swiper-container-3d .swiper-slide,
+.swiper-container-3d .swiper-slide-shadow-left,
+.swiper-container-3d .swiper-slide-shadow-right,
+.swiper-container-3d .swiper-wrapper {
+    transform-style: preserve-3d;
+}
+
+/* Coverflow shadows */
+.swiper-slide-shadow-left,
+.swiper-slide-shadow-right {
+    background-image: linear-gradient(to right, rgba(0,0,0,0.5), rgba(0,0,0,0.2));
+    pointer-events: none;
+}
+
+/* Loading Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline-container {
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
